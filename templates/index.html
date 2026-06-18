@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Cloud</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+
+
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <div class="logo"><span>Home</span> Cloud</div>
+        <button onclick="toggle_modal(true)">Создать папку</button>
+        <button onclick="document.getElementById('FileInput').click()">Загрузить файлы</button>
+    </div>
+
+
+    <div class="WorkZone" id="WorkZone">
+        <div class="BreadCrumbs" id="BreadCrumbs"></div>
+        <div class="StorageGrid" id="StorageGrid"></div>
+    </div>
+
+
+    <form method="post">
+        <input type="file" id="FileInput" onchange="send_files_to_server()" multiple>
+    </form>
+
+
+    <div class="ContextMenu" id="ContextMenu">
+        <div class="ContextMenuItem" onclick="">📁 Создать папку</div>
+        <div class="ContextMenuItem" onclick="">📄 Загрузить файлы</div>
+    </div>
+
+
+    <div class="ModalOverlay" id="FolderModal">
+        <div class="ModalContent">
+            <h3>Новая папка</h3>
+            <input type="text" id="FolderNameInput" placeholder="Название папки">
+            <div class="ModalButtons">
+                <button class="BtnCancel" onclick="toggle_modal(false)">Отмена</button>
+                <button class="BtnConfirm" onclick="make_folder()">Создать</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="ActionBar" id="ActionBar">
+        <span id="SelectedCountText">Выбрано объектов: 0</span>
+        <div class="ActionBarButtons">
+            <button class="ActionBtn" onclick="download_selected()">Скачать</button>
+            <button class="ActionBtn delete" onclick="delete_selected()">Удалить</button>
+        </div>
+    </div>
+
+
+    <script src="../static/script.js"></script>
+</body>
+
+
+</html>
